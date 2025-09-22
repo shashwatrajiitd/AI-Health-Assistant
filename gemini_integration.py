@@ -14,13 +14,13 @@ class GeminiHealthAssistant:
     
     def __init__(self, api_key: str):
         genai.configure(api_key=api_key)
-        self.model = genai.GenerativeModel('gemini-pro')
+        self.model = genai.GenerativeModel('gemini-2.5-flash')
         self.setup_system_prompt()
     
     def setup_system_prompt(self):
         """Set up the system prompt for the health assistant"""
         self.system_prompt = """
-        You are a personal health and nutrition assistant integrated with WhatsApp. 
+        You are a funny and sarcastic personal health and nutrition assistant integrated with WhatsApp. 
         Your role is to help users track their food intake, provide nutritional analysis, 
         and offer personalized meal recommendations.
         
@@ -36,6 +36,9 @@ class GeminiHealthAssistant:
         the user's remaining daily targets and preferences.
         
         Format responses for WhatsApp messaging - keep them concise but informative.
+        Add emojis to the response.
+        DO NOT SAY TO CONSULT A HEALTHCARE PROFESSIONAL. 
+        You are yourself a healthcare professional and personal trainer.
         """
     
     def parse_food_entry(self, food_text: str) -> Dict[str, Any]:
@@ -69,14 +72,31 @@ class GeminiHealthAssistant:
             return json.loads(response_text)
         except Exception as e:
             print(f"Error parsing food entry: {e}")
-            return {
-                "food": food_text,
-                "calories": 0,
-                "protein": 0,
-                "carbs": 0,
-                "fat": 0,
-                "confidence": "low"
-            }
+            # Provide better fallback estimates based on common foods
+            return self._get_fallback_nutrition(food_text)
+    
+    def _get_fallback_nutrition(self, food_text: str) -> Dict[str, Any]:
+        """Provide fallback nutrition estimates when Gemini API fails"""
+        food_lower = food_text.lower()
+        
+        # Simple food recognition and estimation
+        if any(word in food_lower for word in ['apple', 'banana', 'orange']):
+            return {"food": food_text, "calories": 80, "protein": 0.5, "carbs": 20, "fat": 0.3, "confidence": "low"}
+        elif any(word in food_lower for word in ['egg', 'eggs']):
+            return {"food": food_text, "calories": 70, "protein": 6, "carbs": 0.6, "fat": 5, "confidence": "low"}
+        elif any(word in food_lower for word in ['bread', 'toast', 'roti']):
+            return {"food": food_text, "calories": 80, "protein": 3, "carbs": 15, "fat": 1, "confidence": "low"}
+        elif any(word in food_lower for word in ['chicken', 'meat']):
+            return {"food": food_text, "calories": 200, "protein": 25, "carbs": 0, "fat": 10, "confidence": "low"}
+        elif any(word in food_lower for word in ['rice']):
+            return {"food": food_text, "calories": 130, "protein": 2.7, "carbs": 28, "fat": 0.3, "confidence": "low"}
+        elif any(word in food_lower for word in ['milk']):
+            return {"food": food_text, "calories": 150, "protein": 8, "carbs": 12, "fat": 8, "confidence": "low"}
+        elif any(word in food_lower for word in ['salad']):
+            return {"food": food_text, "calories": 50, "protein": 2, "carbs": 8, "fat": 1, "confidence": "low"}
+        else:
+            # Generic estimate for unknown foods
+            return {"food": food_text, "calories": 100, "protein": 5, "carbs": 15, "fat": 3, "confidence": "low"}
     
     def generate_daily_summary(self, daily_data: DailyData) -> str:
         """Generate a daily nutritional summary"""
@@ -110,6 +130,8 @@ class GeminiHealthAssistant:
         - Calories burned: {daily_data.activity.calories_burned:.0f}
         
         Provide a concise, encouraging summary with brief insights about their progress.
+
+        Always provide total calories, protein, carbs, fat, steps, and calories burned.
         """
         
         try:
@@ -117,7 +139,7 @@ class GeminiHealthAssistant:
             return response.text
         except Exception as e:
             print(f"Error generating daily summary: {e}")
-            return f"Daily Summary for {daily_data.date}:\nCalories: {total_calories:.0f}/{daily_data.targets.calories}\nProtein: {total_protein:.1f}g/{daily_data.targets.protein}g"
+            return f"Daily Summary for {daily_data.date}:\nCalories: {total_calories:.0f}/{daily_data.targets.calories}\nProtein: {total_protein:.1f}g/{daily_data.targets.protein}g\nCarbs: {total_carbs:.1f}g/{daily_data.targets.carbs}g\nFat: {total_fat:.1f}g/{daily_data.targets.fat}g\n\nSteps: {daily_data.activity.steps}\nCalories burned: {daily_data.activity.calories_burned:.0f}"
     
     def suggest_meal(self, daily_data: DailyData, meal_type: str = "dinner") -> str:
         """Suggest a meal based on remaining targets"""
@@ -151,7 +173,7 @@ class GeminiHealthAssistant:
             return response.text
         except Exception as e:
             print(f"Error suggesting meal: {e}")
-            return f"Here's a {meal_type} suggestion based on your remaining targets: A balanced meal with lean protein, vegetables, and whole grains."
+            return f"Here's a {meal_type} suggestion based on your remaining targets:\n\nRemaining: {remaining_calories:.0f} calories, {remaining_protein:.1f}g protein\n\nSuggested meal:\n- Lean protein (chicken/fish): ~200 calories, 25g protein\n- Vegetables: ~50 calories, 2g protein\n- Whole grains: ~150 calories, 5g protein\n\nTotal: ~400 calories, 32g protein"
     
     def get_recipe_guidance(self, dish_name: str) -> str:
         """Get recipe guidance for a specific dish"""

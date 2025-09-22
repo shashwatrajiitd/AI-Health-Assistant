@@ -1,0 +1,185 @@
+{
+  "2025-09-21": {
+    "date": "2025-09-21",
+    "targets": {
+      "calories": 2000,
+      "protein": 80.0,
+      "carbs": 250.0,
+      "fat": 55.0
+    },
+    "entries": [
+      {
+        "id": "api_1758472976.40624",
+        "timestamp": "2025-09-21T22:12:56.406253",
+        "food": "1 apple",
+        "calories": 0.0,
+        "protein": 0.0,
+        "carbs": 0.0,
+        "fat": 0.0
+      },
+      {
+        "id": "api_1758472977.667383",
+        "timestamp": "2025-09-21T22:12:57.667410",
+        "food": "2 eggs with toast",
+        "calories": 0.0,
+        "protein": 0.0,
+        "carbs": 0.0,
+        "fat": 0.0
+      },
+      {
+        "id": "api_1758472977.943596",
+        "timestamp": "2025-09-21T22:12:57.943609",
+        "food": "Chicken salad with olive oil",
+        "calories": 0.0,
+        "protein": 0.0,
+        "carbs": 0.0,
+        "fat": 0.0
+      },
+      {
+        "id": "api_1758472979.203959",
+        "timestamp": "2025-09-21T22:12:59.203968",
+        "food": "1 cup rice with dal",
+        "calories": 0.0,
+        "protein": 0.0,
+        "carbs": 0.0,
+        "fat": 0.0
+      },
+      {
+        "id": "api_1758473017.643099",
+        "timestamp": "2025-09-21T22:13:37.643125",
+        "food": "1 apple",
+        "calories": 0.0,
+        "protein": 0.0,
+        "carbs": 0.0,
+        "fat": 0.0
+      },
+      {
+        "id": "api_1758473018.895442",
+        "timestamp": "2025-09-21T22:13:38.895462",
+        "food": "2 eggs with toast",
+        "calories": 0.0,
+        "protein": 0.0,
+        "carbs": 0.0,
+        "fat": 0.0
+      },
+      {
+        "id": "api_1758473019.173778",
+        "timestamp": "2025-09-21T22:13:39.173803",
+        "food": "Chicken salad with olive oil",
+        "calories": 0.0,
+        "protein": 0.0,
+        "carbs": 0.0,
+        "fat": 0.0
+      },
+      {
+        "id": "api_1758473020.491018",
+        "timestamp": "2025-09-21T22:13:40.491041",
+        "food": "1 cup rice with dal",
+        "calories": 0.0,
+        "protein": 0.0,
+        "carbs": 0.0,
+        "fat": 0.0
+      },
+      {
+        "id": "api_1758475905.255967",
+        "timestamp": "2025-09-21T23:01:45.255990",
+        "food": "1 apple",
+        "calories": 0.0,
+        "protein": 0.0,
+        "carbs": 0.0,
+        "fat": 0.0
+      },
+      {
+        "id": "api_1758475905.533367",
+        "timestamp": "2025-09-21T23:01:45.533398",
+        "food": "2 eggs with toast",
+        "calories": 0.0,
+        "protein": 0.0,
+        "carbs": 0.0,
+        "fat": 0.0
+      },
+      {
+        "id": "api_1758475906.786878",
+        "timestamp": "2025-09-21T23:01:46.786896",
+        "food": "Chicken salad with olive oil",
+        "calories": 0.0,
+        "protein": 0.0,
+        "carbs": 0.0,
+        "fat": 0.0
+      },
+      {
+        "id": "api_1758475907.062197",
+        "timestamp": "2025-09-21T23:01:47.062211",
+        "food": "1 cup rice with dal",
+        "calories": 0.0,
+        "protein": 0.0,
+        "carbs": 0.0,
+        "fat": 0.0
+      }
+    ],
+    "activity": {
+      "steps": 14964,
+      "calories_burned": 659.4
+    }
+  },
+  "2025-09-22": {
+    "date": "2025-09-22",
+    "targets": {
+      "calories": 2000,
+      "protein": 80.0,
+      "carbs": 250.0,
+      "fat": 55.0
+    },
+    "entries": [
+      {
+        "id": "api_1758523983.384023",
+        "timestamp": "2025-09-22T12:23:03.384053",
+        "food": "1 apple",
+        "calories": 0.0,
+        "protein": 0.0,
+        "carbs": 0.0,
+        "fat": 0.0
+      },
+      {
+        "id": "api_1758523984.644694",
+        "timestamp": "2025-09-22T12:23:04.644720",
+        "food": "2 eggs with toast",
+        "calories": 0.0,
+        "protein": 0.0,
+        "carbs": 0.0,
+        "fat": 0.0
+      },
+      {
+        "id": "api_1758523984.943519",
+        "timestamp": "2025-09-22T12:23:04.943542",
+        "food": "Chicken salad with olive oil",
+        "calories": 0.0,
+        "protein": 0.0,
+        "carbs": 0.0,
+        "fat": 0.0
+      },
+      {
+        "id": "api_1758523986.175423",
+        "timestamp": "2025-09-22T12:23:06.175463",
+        "food": "1 cup rice with dal",
+        "calories": 0.0,
+        "protein": 0.0,
+        "carbs": 0.0,
+        "fat": 0.0
+      },
+      {
+        "id": "wamid.HBgMOTE5NjgyNjM4MTEwFQIAEhgUM0FCQzJBQjlEOTFDNUVGQTczNTcA",
+        "timestamp": "2025-09-22T12:59:11.249709",
+        "food": "Add Breakfast\n3 roti \n2 katori chhole sabji\n500ml milk + 1 tea spoon sugar",
+        "calories": 0.0,
+        "protein": 0.0,
+        "carbs": 0.0,
+        "fat": 0.0
+      }
+    ],
+    "activity": {
+      "steps": 8599,
+      "calories_burned": 630.5
+    }
+  }
+}

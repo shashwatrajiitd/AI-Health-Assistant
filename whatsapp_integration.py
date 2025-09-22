@@ -1,7 +1,7 @@
 """
 WhatsApp Cloud API integration
 """
-import requests
+import requests  # pyright: ignore[reportMissingModuleSource]
 import json
 from typing import Dict, Any, Optional
 import os

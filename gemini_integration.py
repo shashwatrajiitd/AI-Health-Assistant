@@ -1,7 +1,7 @@
 """
 Gemini AI integration for food parsing and recommendations
 """
-import google.generativeai as genai
+import google.generativeai as genai  # pyright: ignore[reportMissingImports]
 from typing import Dict, Any, List
 import json
 import os
